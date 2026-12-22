@@ -113,6 +113,15 @@
   <button class="fechar" id="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="ficha-corpo"></div>
 </dialog>
+<dialog id="zoom" aria-label="Foto ampliada">
+  <img id="zoom-img" alt="">
+  <div class="zoom-barra">
+    <p id="zoom-leg"></p>
+    <button class="g-seta" data-z="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="g-seta" data-z="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button id="zoom-fechar" class="g-seta" aria-label="Fechar foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</dialog>
 
 <script src="dados.js"></script>
 <script src="app.js"></script>

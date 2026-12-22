@@ -93,7 +93,7 @@ window.PORTFOLIO = {
         ['up_conta', 'Conta do aluno: QR de entrada, mensalidade e pagamento automático'],
         ['up', 'Painel da equipe: quem chegou, alunos ativos e recebimentos'], ['up_fin', 'Mensalidades: atrasados, vencendo e pagamento'],
         ['up_entrada', 'Entrada: QR que muda a cada 30 s e quem está entrando']],
-      links: [['Testar a demonstração', 'https://lucascanto-s.github.io/under-pressure-vitrine/'], ['Ver o código', 'https://github.com/Lucascanto-s/under-pressure-vitrine']]
+      links: [['Testar como aluno', 'https://lucascanto-s.github.io/under-pressure-vitrine/?entrar=aluno'], ['Testar como equipe', 'https://lucascanto-s.github.io/under-pressure-vitrine/?entrar=equipe'], ['Ver o código', 'https://github.com/Lucascanto-s/under-pressure-vitrine']]
     },
     {
       id: 'tcc', nome: 'EduIA Analytics', tipo: 'TCC · painel de dados público',

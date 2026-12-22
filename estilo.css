@@ -284,3 +284,15 @@ dialog#ficha::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4p
   .k-site .resumo, .k-up .resumo, .k-tcc .resumo { display: none }
 }
 .card .num { line-height: 1.25 } .selo { padding: 2px 6px; font-size: 11.5px }
+
+/* foto ampliada */
+.amplia { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; color: inherit }
+.amplia .lupa { position: absolute; right: 10px; top: 10px; background: rgba(0,0,0,.75); color: #fff; font-size: 12.5px; font-weight: 600; padding: 4px 10px; opacity: 0; transition: opacity .2s }
+.amplia:hover .lupa, .amplia:focus-visible .lupa { opacity: 1 }
+dialog#zoom { width: 96vw; height: 94vh; max-width: none; max-height: none; border: 0; padding: 12px; background: #0b0b0b; color: #f2f2ee; display: none; flex-direction: column; gap: 10px }
+dialog#zoom[open] { display: flex }
+dialog#zoom::backdrop { background: rgba(0,0,0,.9) }
+#zoom-img { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: contain }
+.zoom-barra { display: flex; align-items: center; gap: 8px }
+.zoom-barra p { margin: 0 auto 0 0; font-size: 14px; color: #c9c9c4 }
+@media (prefers-reduced-motion: reduce) { .amplia .lupa { transition: none } }

@@ -76,7 +76,7 @@
   const galeria = c => `
     <div class="galeria">
       <div class="fotos" tabindex="0" aria-label="Fotos de ${esc(c.nome)}">${c.fotos.map((f, k) => `
-        <figure class="foto-g"><img src="assets/${esc(f[0])}.webp" alt="${esc(f[1])}" ${k ? 'loading="lazy"' : ''}><figcaption>${k + 1} de ${c.fotos.length} · ${esc(f[1])}</figcaption></figure>`).join('')}
+        <figure class="foto-g"><button class="amplia" data-k="${k}" aria-label="Ampliar foto ${k + 1}"><img src="assets/${esc(f[0])}.webp" alt="${esc(f[1])}" ${k ? 'loading="lazy"' : ''}><span class="lupa" aria-hidden="true">Ampliar</span></button><figcaption>${k + 1} de ${c.fotos.length} · ${esc(f[1])}</figcaption></figure>`).join('')}
       </div>
       ${c.fotos.length > 1 ? `<div class="g-ctrl">
         <button class="g-seta" data-d="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -96,13 +96,37 @@
           <div class="nums">${c.numeros.map(n => `<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
           <div class="chips">${c.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
           <p class="cod">${esc(c.codigo)}</p>
-          ${c.links ? `<div class="acoes">${c.links.map((l, k) => `<a class="btn ${k ? '' : 'pri'}" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>` : ''}
+          ${c.links ? `<div class="acoes">${c.links.map((l, k) => `<a class="btn ${l[0].startsWith('Testar') ? 'pri' : ''}" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>` : ''}
         </div>
         <div class="caso-vis">${c.fotos ? galeria(c) : `<div>${visuais[c.visual] || ''}</div><p class="leg">${legenda[c.visual] || ''}</p>`}</div>
       </article>`;
+    fotosAtuais = c.fotos || [];
     ficha.showModal();
     ficha.scrollTop = 0;
   };
+  // Foto ampliada (tela cheia)
+  let fotosAtuais = [], fz = 0;
+  const zoom = document.getElementById('zoom');
+  const mostraZoom = () => {
+    const f = fotosAtuais[fz];
+    document.getElementById('zoom-img').src = `assets/${f[0]}.webp`;
+    document.getElementById('zoom-img').alt = f[1];
+    document.getElementById('zoom-leg').textContent = `${fz + 1} de ${fotosAtuais.length} · ${f[1]}`;
+  };
+  const passaZoom = d => { fz = (fz + d + fotosAtuais.length) % fotosAtuais.length; mostraZoom(); };
+  ficha.addEventListener('click', e => {
+    const b = e.target.closest('.amplia');
+    if (b) { fz = +b.dataset.k; mostraZoom(); zoom.showModal(); }
+  });
+  zoom.addEventListener('click', e => {
+    if (e.target.closest('#zoom-fechar') || e.target === zoom) zoom.close();
+    const s = e.target.closest('[data-z]');
+    if (s) passaZoom(+s.dataset.z);
+  });
+  zoom.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); passaZoom(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); passaZoom(-1); }
+  });
   casos.addEventListener('click', e => {
     const b = e.target.closest('.card');
     if (b) abre(D.casos[+b.dataset.i]);
