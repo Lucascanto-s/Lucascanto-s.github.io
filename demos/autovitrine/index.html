@@ -20,7 +20,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px s
 .aba { background: none; border: 0; color: var(--mut); padding: 10px 14px; min-height: 44px; font-weight: 600 }
 .aba[aria-selected=true] { color: #0b0b0b; background: var(--am) }
 .quem { margin-left: auto; color: var(--mut); font-size: 14px }
-main { max-width: 1320px; margin: 0 auto; padding: 22px 24px 120px }
+html { scroll-padding-top: 90px }
+main { max-width: 1320px; margin: 0 auto; padding: 28px 24px 120px }
 .tela[hidden] { display: none }
 .cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 16px }
 .cab h1 { font-size: 30px; text-transform: uppercase }
@@ -33,12 +34,22 @@ main { max-width: 1320px; margin: 0 auto; padding: 22px 24px 120px }
 .sku[aria-pressed=true] { border-color: var(--am); box-shadow: inset 4px 0 0 var(--am) }
 .sku small { color: var(--mut); font-size: 12.5px }
 .sku .ok { color: var(--verde); font-size: 12.5px; font-weight: 600 }
-.btn { background: var(--am); color: #0b0b0b; border: 0; font-weight: 700; padding: 0 18px; min-height: 44px }
+.btn { background: var(--am); color: #0b0b0b; border: 1px solid var(--am); font-weight: 700; padding: 0 18px; height: 44px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1 }
 .btn.sec { background: var(--pan2); color: var(--ink); border: 1px solid var(--line) }
 .btn:disabled { opacity: .4; cursor: default }
-.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px }
+.barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line) }
+.barra .grupo { display: flex; flex-wrap: wrap; gap: 8px }
+.explica { background: #141109; border: 1px solid #4a3c10; border-left: 4px solid var(--am); padding: 12px 14px; margin-bottom: 14px; font-size: 14px }
+.explica h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--am); margin-bottom: 6px }
+.explica p { margin: 0 }
+.explica ol, .explica ul { margin: 0; padding-left: 20px; display: grid; gap: 4px }
+.explica b { color: var(--ink) }
+.explica .por { color: var(--mut); margin-bottom: 8px }
 .passos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px }
-.passo { background: var(--pan2); border-top: 3px solid var(--line); padding: 8px 10px; font-size: 13px; color: var(--mut) }
+.passo { background: var(--pan2); border: 0; border-top: 3px solid var(--line); padding: 8px 10px; font-size: 13px; color: var(--mut); text-align: left }
+.passo:hover { background: #262626 }
+.passo[aria-pressed=true] { outline: 1px solid var(--am) }
 .passo b { display: block; color: var(--ink); font-size: 13.5px }
 .passo.feito { border-color: var(--verde) }
 .passo.agora { border-color: var(--am); color: var(--ink) }
@@ -50,9 +61,10 @@ main { max-width: 1320px; margin: 0 auto; padding: 22px 24px 120px }
 .quadro .vazio { color: #777; font-size: 14px; padding: 20px; text-align: center }
 .quatro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px }
 .quatro .quadro { aspect-ratio: 1 }
-.carro { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: var(--pan2); border: 1px solid var(--line); padding: 10px; margin-top: 12px }
-.carro img { width: 220px; max-width: 100%; background: #fff }
-.carro p { margin: 0; flex: 1 1 220px }
+.carro { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--pan2); border: 1px solid var(--line); padding: 12px; margin-top: 12px }
+.carro img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; display: block }
+.carro p { margin: 0 }
+.carro .grupo { display: flex; gap: 8px }
 .msg { margin-top: 12px; padding: 10px 12px; background: #13261b; border: 1px solid #1f5a37; color: #bff0d2; font-size: 14px }
 .msg.aviso { background: #2b230b; border-color: #6b5414; color: #ffe39a }
 .linhas { display: grid; gap: 10px }
@@ -77,8 +89,10 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
 .bar i { width: 100%; background: var(--am); display: block }
 .bar em { font-style: normal; color: var(--ink); font-weight: 600 }
 .nota { color: var(--mut); font-size: 13px; margin-top: 10px }
-.faixa { position: fixed; right: 16px; bottom: 16px; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: min(480px, calc(100vw - 24px)); background: var(--am); color: #0b0b0b; font-weight: 600; font-size: 14px; padding: 10px 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5) }
-.faixa a { background: #0b0b0b; color: var(--am); text-decoration: none; min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center }
+.faixa { position: fixed; right: 16px; bottom: 16px; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: calc(100vw - 32px); background: var(--am); color: #0b0b0b; font-weight: 500; font-size: 13px; line-height: 1.4; padding: 10px 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5) }
+.faixa span { flex: 1 1 auto }
+td .btn { min-width: 112px }
+.faixa a { background: #0b0b0b; color: var(--am); text-decoration: none; height: 40px; padding: 0 14px; display: inline-flex; align-items: center; font-weight: 700; white-space: nowrap }
 @keyframes pisca { from { opacity: .45 } to { opacity: 1 } }
 .carregando { animation: pisca .6s ease-in-out infinite alternate }
 @media (max-width: 900px) {
@@ -86,6 +100,8 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
   .passos { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .quatro, .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .tabela { overflow-x: auto }
+  .carro { grid-template-columns: minmax(0, 1fr) }
+  .barra { justify-content: flex-start }
 }
 @media (prefers-reduced-motion: reduce) { .carregando { animation: none } }
 </style>
@@ -115,7 +131,8 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
         <p class="nota">Na loja a fila tem de 5 a 10 SKUs, puxados da BaseLinker.</p>
       </aside>
       <div class="pan">
-        <div class="passos" id="passos"></div>
+        <div class="passos" id="passos" aria-label="Etapas (clique para ler)"></div>
+        <div class="explica" id="explica-edit" aria-live="polite"></div>
         <div class="palco">
           <div class="quadro chao"><span class="rot">1 · Foto original</span><img id="im-orig" alt=""></div>
           <div class="quadro"><span class="rot">2 · Fundo removido (IA)</span><div class="vazio" id="vz-rec">Aperte "Gerar fotos"</div><img id="im-rec" alt="" hidden></div>
@@ -123,13 +140,15 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
         <div class="carro" id="bloco-carro" hidden>
           <img id="im-carro" alt="">
           <p><b id="tx-carro"></b><br><span class="nota" style="margin:0">Achado no catálogo local de carros. Conferido por IA: marca, modelo e anos batem com o título.</span></p>
-          <div class="acoes" style="margin:0"><button class="btn" id="b-aprova">Aprovar carro</button><button class="btn sec" id="b-troca">Trocar</button></div>
+          <div class="grupo"><button class="btn" id="b-aprova">Aprovar carro</button><button class="btn sec" id="b-troca">Trocar</button></div>
         </div>
         <div class="quatro" id="quatro" hidden></div>
-        <div class="acoes">
+        <div class="barra">
           <button class="btn" id="b-gerar">Gerar fotos</button>
-          <button class="btn sec" id="b-publicar" disabled>Publicar na BaseLinker</button>
-          <button class="btn sec" id="b-desfazer" hidden>Desfazer publicação</button>
+          <div class="grupo">
+            <button class="btn sec" id="b-desfazer" hidden>Desfazer publicação</button>
+            <button class="btn" id="b-publicar" disabled>Publicar na BaseLinker</button>
+          </div>
         </div>
         <div id="msg-edit" role="status" aria-live="polite"></div>
       </div>
@@ -139,6 +158,14 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
   <!-- ANÚNCIO -->
   <section class="tela" id="t-anuncio" role="tabpanel" aria-labelledby="aba-anuncio" hidden>
     <div class="cab"><div><h1>Criar anúncio</h1><p>A IA escreve o texto; o código confere tudo que é número ou regra.</p></div></div>
+    <div class="explica"><h3>Como funciona</h3>
+      <p class="por"><b>Problema:</b> escrever anúncio de peça usada toma tempo, e um título errado (ano, modelo, motor) faz a peça não aparecer na busca ou voltar em devolução.</p>
+      <ol>
+        <li><b>Título:</b> o código confere se tem marca, modelo, anos e motor e se cabe nos 60 caracteres do Mercado Livre.</li>
+        <li><b>Descrição:</b> uma IA de texto (Gemini, com Groq de reserva se cair) escreve a partir do título e da ficha da peça.</li>
+        <li><b>NCM:</b> o código de imposto é buscado na tabela oficial do Siscomex, não inventado pela IA.</li>
+        <li><b>Preço:</b> compara com anúncios de peça usada parecidos no Mercado Livre, tirando os novos e os fora do padrão.</li>
+      </ol></div>
     <div class="grade">
       <aside class="pan"><h2>SKU</h2><div class="fila" id="fila2"></div></aside>
       <div class="pan linhas" id="anuncio"></div>
@@ -148,6 +175,14 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
   <!-- COMPATIBILIDADE -->
   <section class="tela" id="t-compat" role="tabpanel" aria-labelledby="aba-compat" hidden>
     <div class="cab"><div><h1>Robô de compatibilidade</h1><p>Lê título, descrição e pesquisa do anúncio, propõe veículos e posição e espera a sua aprovação.</p></div></div>
+    <div class="explica"><h3>Como funciona</h3>
+      <p class="por"><b>Problema:</b> o Mercado Livre pede a lista de carros em que a peça serve. Sem ela o anúncio aparece menos; preencher à mão, anúncio por anúncio, leva horas.</p>
+      <ol>
+        <li>O robô abre o anúncio no navegador, dentro da BaseLinker, e lê título, descrição e pesquisa.</li>
+        <li>Propõe os veículos (marca, modelo, anos, motor) e a posição da peça (dianteira, traseira, lado).</li>
+        <li>Dá uma cor de confiança: <span class="sem verde"></span>verde grava direto, <span class="sem amarelo"></span>amarelo pede conferência, <span class="sem vermelho"></span>vermelho quando falta informação. Ele não chuta.</li>
+        <li>Só grava depois da aprovação, e guarda as correções como regras para acertar mais na próxima vez.</li>
+      </ol></div>
     <div class="pan tabela">
       <table>
         <thead><tr><th>SKU</th><th>Anúncio</th><th>Veículos propostos</th><th>Posição</th><th>Confiança</th><th>Motivo</th><th>Ação</th></tr></thead>
@@ -160,6 +195,8 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
   <!-- ESTATÍSTICAS -->
   <section class="tela" id="t-estat" role="tabpanel" aria-labelledby="aba-estat" hidden>
     <div class="cab"><div><h1>Estatísticas</h1><p>Quanto foi editado, publicado e pulado. Números de exemplo.</p></div></div>
+    <div class="explica"><h3>Como funciona</h3>
+      <p>Cada ação do programa (gerar, publicar, pular, desfazer) vira uma linha num registro local, com dia e pessoa. Esta tela soma esse registro: mostra quanto a equipe produziu e quantos SKUs ficaram para conferir.</p></div>
     <div class="kpis">
       <div class="kpi"><b>412</b><span>SKUs editados</span></div>
       <div class="kpi"><b>1.648</b><span>imagens geradas</span></div>
@@ -173,7 +210,7 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
   </section>
 </main>
 
-<div class="faixa"><span><b>Demonstração.</b> Fotos reais geradas pelo programa; textos, preços e números são de exemplo. Nada é publicado.</span><a href="../../#projetos">Voltar ao portfólio</a></div>
+<div class="faixa"><span><b>Demonstração.</b> Fotos reais; dados de exemplo. Nada é publicado.</span><a href="../../#projetos">Voltar ao portfólio</a></div>
 
 <script>
 {
@@ -217,9 +254,25 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
 
   // passos do Edit
   const NOMES = [['Baixar', 'fotos da BaseLinker'], ['Recortar', 'fundo removido por IA'], ['Carro', 'catálogo + conferência'], ['Montar', 'capa e 3 ângulos'], ['Publicar', 'com backup']];
-  const passos = (n) => {
-    $('passos').innerHTML = NOMES.map((x, i) => `<div class="passo ${i < n ? 'feito' : i === n ? 'agora' : ''}"><b>${i + 1}. ${x[0]}</b>${x[1]}</div>`).join('');
+  const EXPLICA = [
+    ['1. Baixar', 'O fotógrafo tira as fotos da peça no chão e sobe na BaseLinker (o sistema de estoque). O programa baixa essas fotos e guarda uma cópia, para não baixar de novo.'],
+    ['2. Recortar', 'Uma IA de recorte (rembg) separa a peça do chão. Depois o código limpa o que a IA deixa passar: sombra, pedaço de chão dentro da peça e sujeira, e centraliza a peça.'],
+    ['3. Carro', 'O título diz o carro e os anos. O programa procura a foto primeiro no catálogo local e, se não achar, na internet (um ano por vez, preferindo fundo branco). Uma IA que enxerga imagem confere se é mesmo aquele modelo. Você aprova ou troca, e ele aprende a escolha.'],
+    ['4. Montar', 'Monta 4 imagens em fundo branco. A 1 é a capa: o carro em cima e a peça embaixo, que é a que aparece na busca do Mercado Livre. A 2, a 3 e a 4 mostram a peça em outros ângulos.'],
+    ['5. Publicar', 'Antes de trocar, salva um backup das fotos antigas. Troca só as posições 1 a 4; as fotos 5 a 16 continuam no anúncio. Se algo der errado, "Desfazer" devolve tudo.']
+  ];
+  let lendo = null;
+  const explicar = (i) => {
+    $('explica-edit').innerHTML = `<h3>Como funciona · ${esc(EXPLICA[i][0])}</h3><p>${esc(EXPLICA[i][1])}</p>`;
+    document.querySelectorAll('.passo').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   };
+  let etapa = 0;
+  const passos = (n) => {
+    etapa = n;
+    $('passos').innerHTML = NOMES.map((x, i) => `<button class="passo ${i < n ? 'feito' : i === n ? 'agora' : ''}" data-p="${i}" aria-pressed="false"><b>${i + 1}. ${x[0]}</b>${x[1]}</button>`).join('');
+    explicar(lendo ?? Math.min(n, 4));
+  };
+  $('passos').addEventListener('click', (e) => { const b = e.target.closest('.passo'); if (b) { lendo = +b.dataset.p; explicar(lendo); } });
   const msg = (t, aviso) => { $('msg-edit').innerHTML = t ? `<div class="msg ${aviso ? 'aviso' : ''}">${esc(t)}</div>` : ''; };
   const img = (i, nome) => `img/${P[i].sku}/${nome}.webp`;
 
@@ -239,7 +292,7 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
 
   $('b-gerar').addEventListener('click', async () => {
     if (rodando) return;
-    rodando = true; $('b-gerar').disabled = true; $('b-publicar').disabled = true;
+    rodando = true; lendo = null; $('b-gerar').disabled = true; $('b-publicar').disabled = true;
     $('im-rec').hidden = true; $('vz-rec').hidden = false; $('bloco-carro').hidden = true; $('quatro').hidden = true;
     passos(0); msg('Baixando as fotos do produto na BaseLinker...');
     $('vz-rec').textContent = 'Removendo o fundo...'; $('vz-rec').classList.add('carregando');
@@ -260,7 +313,7 @@ th { color: var(--mut); font-size: 12.5px; text-transform: uppercase; letter-spa
   $('b-aprova').addEventListener('click', () => msg('Carro aprovado. O programa guarda essa escolha e acerta mais na próxima vez.'));
   $('b-troca').addEventListener('click', () => msg('Na versão real abre as outras fotos do catálogo e a busca na internet para escolher.', true));
   $('b-publicar').addEventListener('click', async () => {
-    $('b-publicar').disabled = true; msg('Salvando backup das fotos antigas e enviando as 4 novas...');
+    lendo = null; $('b-publicar').disabled = true; msg('Salvando backup das fotos antigas e enviando as 4 novas...');
     await espera(900); passos(5);
     msg('Publicado (simulação): as posições 1 a 4 foram trocadas; as fotos 5 a 16 continuam. Backup salvo.');
     $('b-desfazer').hidden = false;
