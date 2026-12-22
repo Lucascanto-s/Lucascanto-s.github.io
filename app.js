@@ -59,8 +59,8 @@
 
   // Grade de projetos (cartões) + ficha que abre por cima
   const legenda = { 'img-tcc': 'Print do painel publicado.', 'img-site': 'Tela real do site, com dados de exemplo.', 'img-up': 'Tela real da demonstração, com alunos inventados.', 'img-lm': 'Tela real do app, com dados de exemplo.', 'img-auto': 'Fotos reais geradas pelo app para um anúncio.' };
-  const cor = { lm: 'c-amarelo', site: 'c-claro', lmr: 'c-escuro', up: 'c-grafite', tcc: 'c-zona' };
-  const capa = { lm: 'assets/lm_ini.webp', lmr: 'assets/auto1.webp', site: 'assets/site.webp', up: 'assets/up.webp', tcc: 'assets/eduia.webp' };
+  const cor = { lm: 'c-amarelo', site: 'c-claro', lmr: 'c-escuro', up: 'c-grafite', tcc: 'c-zona', ods: 'c-verde' };
+  const capa = { lm: 'assets/lm_ini.webp', lmr: 'assets/auto1.webp', site: 'assets/site.webp', up: 'assets/up.webp', tcc: 'assets/eduia.webp', ods: 'assets/ods.webp' };
   const casos = document.getElementById('casos');
   casos.innerHTML = D.casos.map((c, i) => `
     <button class="card ${cor[c.id] || 'c-claro'} k-${esc(c.id)} ${capa[c.id] ? 'tem-img' : ''}" data-i="${i}">
@@ -96,6 +96,7 @@
           <div class="nums">${c.numeros.map(n => `<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
           <div class="chips">${c.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
           <p class="cod">${esc(c.codigo)}</p>
+          ${c.dorme ? `<div class="dorme"><b>O painel pode estar dormindo</b><ol><li>Clique em "Testar o painel ao vivo".</li><li>Se aparecer "This app has gone to sleep", clique em <i>Yes, get this app back up!</i></li><li>Espere de 30 segundos a 1 minuto: ele acorda sozinho.</li></ol><p style="margin:6px 0 0">O Streamlit Cloud gratuito desliga o app depois de um tempo sem visitas.</p></div>` : ''}
           ${c.links ? `<div class="acoes">${c.links.map((l, k) => `<a class="btn ${l[0].startsWith('Testar') ? 'pri' : ''}" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>` : ''}
         </div>
         <div class="caso-vis">${c.fotos ? galeria(c) : `<div>${visuais[c.visual] || ''}</div><p class="leg">${legenda[c.visual] || ''}</p>`}</div>

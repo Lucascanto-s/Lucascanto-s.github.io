@@ -108,7 +108,27 @@ window.PORTFOLIO = {
       stack: ['Python', 'pandas', 'Streamlit', 'visualização de dados'],
       visual: 'img-tcc', codigo: 'Código aberto.',
       fotos: [['eduia', 'Visão geral do painel publicado']],
+      dorme: true,
       links: [['Testar o painel ao vivo', 'https://eduia-analytics.streamlit.app/'], ['Ver o código', 'https://github.com/Lucascanto-s/TCC-']]
+    },
+    {
+      id: 'ods', nome: 'Soluções para os ODS', tipo: 'Projeto de extensão · UniOpet',
+      resumo: 'Cursos e livros gratuitos de tecnologia em um só lugar, em português.',
+      problema: 'Há muito conteúdo gratuito de tecnologia, mas espalhado em dezenas de sites e quase sempre em inglês. Quem está começando, principalmente na escola pública, não sabe por onde ir.',
+      solucao: [
+        'Catálogo de cursos gratuitos por área (Cisco, Fundação Bradesco, Santander), com carga horária e link oficial.',
+        'Biblioteca de livros liberados pelos próprios autores, com busca por título, autor ou assunto e filtro por formato.',
+        'Busca enquanto digita e filtros por área e instituição.',
+        'Página que explica a ligação com os Objetivos de Desenvolvimento Sustentável da ONU (ODS 4, 9, 10 e 17).',
+        'Dados abertos em JSON e todos os links verificados.',
+        'Apresentado a duas turmas de um colégio estadual parceiro.'
+      ],
+      numeros: [['167', 'livros abertos'], ['29', 'cursos gratuitos'], ['6', 'áreas']],
+      stack: ['Python', 'Streamlit', 'JSON', 'interface responsiva'],
+      visual: 'img-ods', codigo: 'Código aberto.',
+      fotos: [['ods', 'Página inicial da plataforma'], ['ods_cursos', 'Cursos gratuitos por área e instituição'], ['ods_livros', 'Biblioteca com busca e filtro de formato'], ['ods_ods', 'Os ODS que o projeto atende']],
+      dorme: true,
+      links: [['Testar o painel ao vivo', 'https://ex-opet.streamlit.app/'], ['Ver o código', 'https://github.com/Lucascanto-s/solucoes-integradas-ods']]
     }
   ],
 
