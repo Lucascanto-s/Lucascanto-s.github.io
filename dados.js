@@ -21,6 +21,13 @@ window.PORTFOLIO = {
         'Caixas e estoque: etiquetas de SKU em impressoras de rede e peças sem localização.',
         'Usuários com papéis e atualização sozinha em todos os PCs a partir de releases no GitHub.'
       ],
+      extra: { titulo: 'Como as atualizações chegam nos PCs', itens: [
+        'Eu gero o programa (.exe) com o PyInstaller e publico um pacote .zip como release num repositório público do GitHub, só com o programa, sem código nem dados.',
+        'Cada PC consulta a API do GitHub 30 segundos depois de abrir e depois a cada 30 minutos. Se o número da versão for maior, avisa na tela.',
+        'Ele só instala quando ninguém está gravando: baixa o pacote, confere se nada sai da pasta e se o .exe está completo.',
+        'Um script do PowerShell espera o app fechar, faz backup da versão atual, troca os arquivos e abre o app de novo.',
+        'Se algo dá errado, volta a versão anterior sozinho e registra tudo num log. A chave de acesso de cada PC fica guardada fora do pacote.'
+      ] },
       numeros: [['128', 'versões publicadas'], ['2', 'PCs na operação'], ['≈ 17 mil', 'linhas de código']],
       stack: ['Python', 'pywebview', 'OpenCV', 'ffmpeg', 'API do Telegram', 'Google Sheets API', 'PyInstaller'],
       visual: 'img-lm', codigo: 'Código privado (sistema da empresa). A demonstração usa a tela real com dados fictícios.',

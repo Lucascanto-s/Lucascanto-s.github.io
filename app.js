@@ -93,6 +93,7 @@
           <h3 id="ficha-nome">${esc(c.nome)}</h3>
           <h4>Problema</h4><p>${esc(c.problema)}</p>
           <h4>O que construí</h4><ul>${c.solucao.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          ${c.extra ? `<h4>${esc(c.extra.titulo)}</h4><ol class="passo-a-passo">${c.extra.itens.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
           <div class="nums">${c.numeros.map(n => `<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
           <div class="chips">${c.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
           <p class="cod">${esc(c.codigo)}</p>
