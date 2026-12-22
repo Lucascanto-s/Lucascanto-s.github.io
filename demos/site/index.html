@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site de gestão · demonstração</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  html, body { margin: 0; background: #07090c }
+  #faixa-demo { position: fixed; right: 16px; bottom: 16px; z-index: 9000; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    max-width: min(460px, calc(100vw - 24px)); background: #ffc20e; color: #0b0b0b; font: 600 14px system-ui, sans-serif; padding: 10px 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .45) }
+  #faixa-demo a { min-height: 40px; padding: 0 14px; background: #0b0b0b; color: #ffc20e; text-decoration: none; display: inline-flex; align-items: center }
+  #faixa-demo a:focus-visible { outline: 3px solid #0b0b0b; outline-offset: 2px }
+  #carregando { color: #9aa3b2; font: 16px system-ui, sans-serif; padding: 40px }
+</style>
+</head>
+<body>
+<div id="raiz">
+  <p id="carregando">Carregando a demonstração...</p>
+</div>
+<div id="faixa-demo"><span><b>Demonstração</b> com vendas, clientes e vídeos fictícios. Nada é salvo de verdade.</span><a href="../../#projetos">Voltar ao portfólio</a></div>
+
+<script type="module">
+// Página parada: carrega a interface real do site (app.html, app.css, app.js) e entrega os dados fictícios de dados.json,
+// fazendo o papel do Python: troca de tela e de mês, "salvar" e "atualizar" só mudam a memória do navegador.
+import desenhar from './app.js';
+
+const raiz = document.getElementById('raiz');
+raiz.innerHTML = await (await fetch('app.html')).text();
+const D = await (await fetch('dados.json')).json();
+
+const MESES = [{ id: '2026-12', nome: 'Dezembro 2026' }, { id: '2026-11', nome: 'Novembro 2026' }, { id: '2026-10', nome: 'Outubro 2026' }];
+const est = { tela: new URLSearchParams(location.search).get('tela') || 'painel', mes: '2026-12', aviso: null, avisoId: 0 };
+const telasValidas = ['painel', 'vendas', 'devolucoes', 'videos', 'login'];
+if (!telasValidas.includes(est.tela)) est.tela = 'painel';
+
+const avisar = (tipo, texto) => { est.avisoId += 1; est.aviso = { id: est.avisoId, tipo, texto }; };
+const hora = () => new Date().toTimeString().slice(0, 5);
+
+function montar() {
+  const t = est.tela;
+  const data = {
+    tela: t,
+    usuario: t === 'login' ? null : { nome: 'Visitante', email: 'visitante@exemplo.invalid', papel: 'chefe' },
+    telas: ['painel', 'vendas', 'devolucoes', 'videos'],
+    logos: D.logos, aviso: est.aviso, sync: { base: '17/12 10:27', lm: '17/12 10:31' }, erro_dados: null, hoje: D.hoje,
+    pode: { meta: true, adicionar: false }
+  };
+  if (t === 'login') data.login = { modo: 'local', erro: null };
+  if (t === 'painel' || t === 'vendas') {
+    const mes = D.vendas[est.mes] ? est.mes : '2026-12';
+    const [a, m] = mes.split('-').map(Number);
+    const ant = m > 1 ? `${a}-${String(m - 1).padStart(2, '0')}` : `${a - 1}-12`;
+    Object.assign(data, {
+      mes, meses: MESES, config: { fds_conta: false, feriados: D.feriados, meta: mes === '2026-11' ? 120000 : null },
+      vendas: D.vendas[mes], vendas_ant: D.vendas[ant] || [], resumos: (D.resumos || {})[mes] || {},
+      dev_mes: { devolucoes: 11, cancelamentos: 31, sem_estado: 8, prejuizo: 655.4 }
+    });
+  }
+  if (t === 'devolucoes') { data.devolucoes = D.devolucoes; data.listas = D.listas; }
+  if (t === 'videos') { data.videos = D.videos; data.videos_aviso = null; }
+  return data;
+}
+
+function rodar() {
+  desenhar({
+    data: montar(),
+    parentElement: raiz,
+    setStateValue: (k, v) => {
+      if (k === 'tela' && telasValidas.includes(v)) est.tela = v;
+      if (k === 'mes') est.mes = v;
+      setTimeout(rodar, 120);
+    },
+    setTriggerValue: (k, v) => {
+      if (k === 'atualizar') avisar('ok', 'Dados atualizados às ' + hora() + ' (demonstração)');
+      else if (k === 'salvar' && v && v.id) {
+        const alvo = D.devolucoes.find((d) => d.id === v.id);
+        if (alvo) Object.assign(alvo, v.campos || {});
+        avisar('ok', 'Salvo às ' + hora() + ' (na demonstração fica só no seu navegador)');
+      } else if (k === 'entrar') est.tela = 'painel';
+      else if (k === 'sair') est.tela = 'login';
+      else if (k === 'assistir') avisar('ok', 'No site de verdade o vídeo do pedido abre aqui.');
+      else if (k === 'meta') avisar('ok', 'Meta salva (demonstração).');
+      else if (k === 'balcao') avisar('ok', 'Na demonstração a venda de balcão não é criada.');
+      setTimeout(rodar, 120);
+    }
+  });
+}
+rodar();
+</script>
+</body>
+</html>

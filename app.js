@@ -68,10 +68,21 @@
       <span class="tipo">${esc(c.tipo)}</span>
       <span class="nome">${esc(c.nome)}</span>
       <span class="resumo">${esc(c.resumo || '')}</span>
-      <span class="num"><b>${esc(c.numeros[0][0])}</b> ${esc(c.numeros[0][1])}</span>
+      <span class="num"><b>${esc(c.numeros[0][0])}</b> ${esc(c.numeros[0][1])}${(c.links || []).some(l => l[0].startsWith('Testar')) ? ' <i class="selo">Demonstração ao vivo</i>' : ''}</span>
       <span class="abrir">Ver detalhes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
     </button>`).join('');
 
+  // Galeria de fotos da ficha (passa de lado)
+  const galeria = c => `
+    <div class="galeria">
+      <div class="fotos" tabindex="0" aria-label="Fotos de ${esc(c.nome)}">${c.fotos.map((f, k) => `
+        <figure class="foto-g"><img src="assets/${esc(f[0])}.webp" alt="${esc(f[1])}" ${k ? 'loading="lazy"' : ''}><figcaption>${k + 1} de ${c.fotos.length} · ${esc(f[1])}</figcaption></figure>`).join('')}
+      </div>
+      ${c.fotos.length > 1 ? `<div class="g-ctrl">
+        <button class="g-seta" data-d="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="g-seta" data-d="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>` : ''}
+    </div>`;
   const ficha = document.getElementById('ficha');
   const corpo = document.getElementById('ficha-corpo');
   const abre = c => {
@@ -87,10 +98,7 @@
           <p class="cod">${esc(c.codigo)}</p>
           ${c.links ? `<div class="acoes">${c.links.map((l, k) => `<a class="btn ${k ? '' : 'pri'}" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>` : ''}
         </div>
-        <div class="caso-vis">
-          <div aria-hidden="${c.visual.startsWith('img-') ? 'false' : 'true'}">${visuais[c.visual] || ''}</div>
-          <p class="leg">${legenda[c.visual] || 'Tela ilustrativa com dados de exemplo.'}</p>
-        </div>
+        <div class="caso-vis">${c.fotos ? galeria(c) : `<div>${visuais[c.visual] || ''}</div><p class="leg">${legenda[c.visual] || ''}</p>`}</div>
       </article>`;
     ficha.showModal();
     ficha.scrollTop = 0;
@@ -100,6 +108,17 @@
     if (b) abre(D.casos[+b.dataset.i]);
   });
   document.getElementById('fechar').addEventListener('click', () => ficha.close());
+  const passaFoto = (trilhoF, d) => trilhoF.scrollBy({ left: d * trilhoF.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  ficha.addEventListener('click', e => {
+    const b = e.target.closest('.g-seta');
+    if (b) passaFoto(b.closest('.galeria').querySelector('.fotos'), +b.dataset.d);
+  });
+  ficha.addEventListener('keydown', e => {
+    const f = e.target.closest && e.target.closest('.fotos');
+    if (!f) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); passaFoto(f, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); passaFoto(f, -1); }
+  });
   ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
 
   document.getElementById('grupos').innerHTML = D.grupos.map(g => `

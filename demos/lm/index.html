@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LM Devolution &amp; Control · demonstração</title>
+<script src="demo.js"></script>
+<script>
+  // cada versão carrega os arquivos com ?v=<versão>: o navegador interno nunca usa uma cópia velha das telas
+  window.VER_ARQ = new URLSearchParams(location.search).get("v") || String(Date.now());
+  for (const f of ["fontes.css", "app.css", "telas.css"]) document.write('<link rel="stylesheet" href="' + f + "?v=" + window.VER_ARQ + '">');
+</script>
+</head>
+<body data-secao="env">
+<div class="app">
+  <!-- TOPO: marca · relógio e corte · usuário (o mesmo em todas as telas) -->
+  <header class="barra-topo">
+    <span class="marca"><span class="logo">LM</span><span class="rot">LM Devolution &amp; Control — <b id="topo-tela">Envio</b></span></span>
+    <span class="rot relogio"><span class="pisca">●</span> <span id="relogio">--:--:--</span> · <span id="corte" class="corte">corte</span></span>
+    <span class="topo-dir">
+      <button class="rot link" id="btn-atualizacao" title="Procura versão nova do app no GitHub">🔄 Atualização</button>
+      <span class="usuario"><span class="avatar" id="avatar">?</span><span><strong id="nome-usuario">…</strong> <span id="papel-usuario" class="rot"></span></span></span>
+      <button class="rot link" id="btn-sair" title="Sair do login (abre a tela de login)">Sair</button>
+    </span>
+  </header>
+  <div class="corpo-app">
+  <!-- MENU LATERAL em grupos (como no clássico) -->
+  <nav class="menu" aria-label="Telas do app">
+    <button class="item" data-secao="ini"><span>Visão geral</span></button>
+    <span class="grupo-menu">Gravar</span>
+    <button class="item ativo" data-secao="env"><span>Envio</span><b id="cont-env" class="cont" title="faltam gravar">–</b></button>
+    <button class="item" data-secao="dev"><span>Devolução</span><b id="cont-dev" class="cont" title="sem vídeo">–</b></button>
+    <span class="grupo-menu">Pedidos e estoque</span>
+    <button class="item" data-secao="ped"><span>Pedidos</span></button>
+    <button class="item" data-secao="cx"><span>Estoque</span></button>
+    <span class="grupo-menu" id="grupo-master" hidden>Master</span>
+    <button class="item" data-secao="usr" id="menu-usr" hidden><span>Usuários</span></button>
+    <span class="espaco-menu"></span>
+    <button class="item" data-secao="cfg"><span>⚙ Configurações</span></button>
+  </nav>
+
+  <main class="conteudo">
+    <!-- VISÃO GERAL: a tela em que o app abre -->
+    <section class="tela" id="tela-ini" hidden>
+      <div class="ini-topo">
+        <div>
+          <h1 class="ini-relogio" id="ini-relogio">--:--</h1>
+          <p class="rot" id="ini-data"></p>
+        </div>
+        <div class="ini-bipe">
+          <label for="ini-bipe" class="rotulo">Bipe a etiqueta para gravar</label>
+          <div class="linha-bipe">
+            <input id="ini-bipe" autocomplete="off" placeholder="código da etiqueta">
+            <button class="btn verde-btn" id="ini-gravar-env">● Gravar envio</button>
+            <button class="btn amarelo-btn" id="ini-gravar-dev">● Gravar devolução</button>
+          </div>
+        </div>
+      </div>
+      <div class="faixa-avisos" aria-label="Avisos do dia"><div class="faixa" id="faixa">carregando os avisos do dia ✱</div></div>
+      <section class="ini-cortes" aria-label="Horários do dia">
+        <h2 class="ini-tit">Horários do dia</h2>
+        <div class="cortes-linha" id="ini-cortes"></div>
+      </section>
+      <div class="ini-grade">
+        <section class="ini-bloco" aria-label="Envio">
+          <h2 class="ini-tit"><span class="ponto-cor verde-bg"></span>Envio de hoje</h2>
+          <div class="kpis kpis-3" id="ini-env"></div>
+          <div class="barra-prog"><span id="ini-env-barra"></span></div>
+          <p class="linha-info" id="ini-env-info"></p>
+        </section>
+        <section class="ini-bloco" aria-label="Devolução">
+          <h2 class="ini-tit"><span class="ponto-cor amarelo-bg"></span>Devolução</h2>
+          <div class="kpis kpis-3" id="ini-dev"></div>
+          <p class="linha-info" id="ini-dev-info"></p>
+        </section>
+        <section class="ini-bloco" aria-label="Caixas">
+          <h2 class="ini-tit"><span class="ponto-cor laranja-bg"></span>Caixas e estoque</h2>
+          <div class="kpis kpis-3" id="ini-cx"></div>
+          <p class="linha-info" id="ini-cx-info"></p>
+        </section>
+        <section class="ini-bloco" aria-label="Semana">
+          <h2 class="ini-tit">Vídeos dos últimos 7 dias</h2>
+          <div class="semana" id="ini-semana"></div>
+        </section>
+        <section class="ini-bloco" aria-label="Falta gravar">
+          <h2 class="ini-tit">Falta gravar <span class="rot" id="ini-falta-n"></span></h2>
+          <div class="lista-simples" id="ini-falta"></div>
+        </section>
+        <section class="ini-bloco" aria-label="Últimos vídeos">
+          <h2 class="ini-tit">Últimos vídeos de hoje</h2>
+          <div class="lista-simples" id="ini-ultimos"></div>
+        </section>
+      </div>
+    </section>
+    <section class="tela" id="tela-ped" hidden></section>
+    <section class="tela" id="tela-cx" hidden></section>
+    <section class="tela" id="tela-usr" hidden></section>
+    <section class="tela" id="tela-cfg" hidden></section>
+    <div id="tela-gravar" class="tela-gravar">
+    <header class="topo">
+      <div class="titulo">
+        <h1>Envios</h1>
+        <span id="sub-titulo" class="mudo">Carregando...</span>
+      </div>
+      <figure class="meta" aria-label="Meta do dia">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="anel-fundo"></circle><circle cx="60" cy="60" r="50" class="anel" id="anel"></circle></svg>
+        <figcaption><b id="anel-num">–</b><span class="rot" id="anel-leg">gravados</span></figcaption>
+      </figure>
+      <button class="btn secundario" id="btn-atualizar">⟳ Atualizar</button>
+    </header>
+
+    <!-- faixa grande depois de salvar (como no clássico) -->
+    <div class="faixa-salvo" id="faixa-salvo" role="status" hidden>
+      <span class="check" aria-hidden="true">✔</span>
+      <strong id="faixa-salvo-txt">ENVIO SALVO</strong>
+      <span id="faixa-salvo-det"></span>
+    </div>
+
+    <section class="kpis" id="kpis-env" aria-label="Resumo do dia">
+      <div class="kpi forma anel-k"><strong id="k-hoje">–</strong><span>para hoje</span><small id="k-hoje-sub">pedidos do dia</small></div>
+      <div class="kpi forma circulo"><strong id="k-grav" class="verde">–</strong><span>gravados</span><small>vídeo de envio ok</small></div>
+      <div class="kpi forma meia"><strong id="k-faltam" class="amarelo">–</strong><span>faltam gravar</span><small>até o corte</small></div>
+      <div class="kpi forma quadrado"><strong id="k-nf" class="vermelho">–</strong><span>erro de NF</span><small>informar no ML</small></div>
+      <div class="kpi forma quarto"><strong id="k-bloq" class="vermelho">–</strong><span>não enviar</span><small>reclamação aberta</small></div>
+    </section>
+    <section class="kpis" id="kpis-dev" aria-label="Resumo das devoluções" hidden>
+      <div class="kpi forma anel-k"><strong id="kd-total">–</strong><span>devoluções do ML</span><small>urgentes e próximas</small></div>
+      <div class="kpi forma meia"><strong id="kd-sem" class="amarelo">–</strong><span>sem vídeo</span><small>falta gravar</small></div>
+      <div class="kpi forma quadrado"><strong id="kd-vence" class="vermelho">–</strong><span>vencem até amanhã</span><small>revisar no ML</small></div>
+      <div class="kpi forma circulo"><strong id="kd-agrupar" class="azul-txt">–</strong><span>agrupar</span><small>aprovar com o BaseLinker</small></div>
+      <div class="kpi forma texto"><strong id="kd-bl" class="pequeno">–</strong><span>BaseLinker</span><small id="kd-bl-sub"></small></div>
+    </section>
+
+    <div class="abas" role="tablist">
+      <button role="tab" class="aba ativa" data-aba="hoje">Hoje <i id="n-hoje"></i></button>
+      <button role="tab" class="aba so-env" data-aba="outros">Próximos e pendentes <i id="n-outros"></i></button>
+      <button role="tab" class="aba so-env" data-aba="enviados">Enviados <i id="n-enviados"></i></button>
+      <button role="tab" class="aba" data-aba="videos" id="aba-videos">Vídeos de envio</button>
+    </div>
+
+    <!-- HOJE: fila + câmera -->
+    <div class="vista" id="v-hoje">
+      <section class="caixa lista">
+        <div class="barra-lista">
+          <label for="busca">Buscar</label>
+          <input id="busca" placeholder="pedido, cliente, SKU ou peça">
+          <button class="btn verde-btn so-env" id="btn-enviado" disabled>✔ Marcar enviado</button>
+          <button class="btn so-env" id="btn-ler-env" title="Lê o painel de vendas das duas contas e confere com a lista">🔄 Ler do ML</button>
+          <button class="btn secundario so-env" id="btn-conferir" title="Colar a página de vendas do ML (Ctrl+A, Ctrl+C)">🔎 Conferir ML</button>
+          <button class="btn so-dev" id="btn-ler-dev" hidden title="Abre Pós-venda &gt; Devoluções das duas contas">🔄 Ler devoluções do ML</button>
+          <button class="btn secundario so-dev" id="btn-colar-dev" hidden>📋 Colar</button>
+          <button class="btn secundario so-dev" id="btn-plan-dev" hidden title="Manda vídeo, quem gravou, fotos, caixa, estoque, finalizado e prazo das devoluções para a planilha VENDAS (também é automático, de 10 em 10 min)">📊 Sincronizar planilha</button>
+        </div>
+        <p id="ml-msg" class="ml-msg" hidden></p>
+        <div class="rolagem">
+          <table>
+            <thead id="h-hoje"><tr><th class="chk"></th><th>Canal</th><th>Pedido</th><th>Peça</th><th>Cliente</th><th>Status</th><th>Vídeo</th></tr></thead>
+            <tbody id="t-hoje"></tbody>
+          </table>
+          <p class="vazio" id="vazio-hoje" hidden></p>
+        </div>
+      </section>
+
+      <aside class="caixa camera" id="painel-camera" aria-label="Gravar envio">
+        <div class="cam-topo">
+          <strong id="cam-titulo">Gravar envio</strong>
+          <span id="cam-status" class="ponto">câmera</span>
+          <button class="icone" id="btn-min" title="Minimizar a câmera" aria-label="Minimizar a câmera">–</button>
+        </div>
+        <div class="video" id="video-box">
+          <img id="video" alt="Imagem da câmera">
+          <div id="rec" class="rec" hidden>● REC <span id="rec-tempo">00:00</span></div>
+          <p id="video-erro" class="video-erro" hidden></p>
+        </div>
+        <div id="estado" class="estado aguardando">Aguardando leitura do código...</div>
+        <label for="bipe" class="rotulo">Bipe a etiqueta (ou digite e Enter)</label>
+        <input id="bipe" autocomplete="off" placeholder="código da etiqueta">
+        <div id="achado" class="achado" hidden>
+          <span id="achado-tit"></span>
+          <strong id="achado-peca"></strong>
+          <small id="achado-det"></small>
+        </div>
+        <div class="botoes-grav">
+          <button class="btn grande verde-btn" id="btn-gravar">● GRAVAR</button>
+          <button class="btn grande verde-btn" id="btn-finalizar" hidden>■ FINALIZAR E SALVAR <small>Espaço / F12</small></button>
+          <button class="btn grande contorno-vermelho" id="btn-cancelar" hidden>✕ CANCELAR <small>Esc</small></button>
+          <button class="btn contorno-vermelho" id="btn-excluir" hidden>🗑 Ficou ruim? Excluir este vídeo</button>
+        </div>
+        <p id="msg" class="msg"></p>
+        <p id="bl-msg" class="msg bl" hidden></p>
+        <label for="sel-camera" class="rotulo">Câmera</label>
+        <select id="sel-camera"></select>
+      </aside>
+
+      <button class="camera-mini" id="camera-mini" hidden aria-label="Mostrar a câmera">
+        <span>📷</span><b id="mini-estado">Câmera</b><small>mostrar</small>
+      </button>
+    </div>
+
+    <!-- PRÓXIMOS / PENDENTES / SEM DATA / NÃO ENVIAR -->
+    <div class="vista" id="v-outros" hidden>
+      <div id="grupos-outros"></div>
+    </div>
+
+    <!-- ENVIADOS -->
+    <div class="vista" id="v-enviados" hidden>
+      <section class="caixa lista cheia">
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>Canal</th><th>Pedido</th><th>Peça</th><th>Cliente</th><th>Status</th><th>Vídeo</th></tr></thead>
+            <tbody id="t-enviados"></tbody>
+          </table>
+          <p class="vazio" id="vazio-enviados" hidden></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- VÍDEOS -->
+    <div class="vista" id="v-videos" hidden>
+      <section class="caixa lista cheia">
+        <div class="barra-lista">
+          <label for="busca-videos">Buscar</label>
+          <input id="busca-videos" data-sem-coletor="1" placeholder="código, pedido, cliente ou usuário">
+          <span class="mudo" id="total-videos"></span>
+          <button class="btn secundario" id="btn-importar" title="Vídeo de fora (ex.: salvo do Telegram do PC, qualquer tamanho)">📥 Importar vídeo</button>
+        </div>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>Data</th><th>Hora</th><th>Código</th><th>Pedido</th><th>Cliente</th><th>Gravado por</th><th>Duração</th><th class="so-dev">BaseLinker</th><th></th></tr></thead>
+            <tbody id="t-videos"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    </div><!-- /tela-gravar -->
+  </main>
+  </div><!-- /corpo-app -->
+  <footer class="atalhos rot"><span id="rod-bl" class="rod-bl">● BaseLinker</span><span class="espaco"></span><span><b>Espaço / F12</b> finaliza</span><span><b>Esc</b> cancela</span><span><b>Leitor USB</b> começa a gravar sozinho</span></footer>
+</div>
+
+<div id="aviso" class="aviso" hidden></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="modal" class="modal" hidden><div class="janela" id="janela" role="dialog" aria-modal="true"></div></div>
+<!-- campo invisível do coletor: recebe o que o leitor "digita" quando nenhum campo está selecionado -->
+<input id="cap-leitor" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"
+       style="position:fixed;left:-500px;top:0;width:20px;height:20px;opacity:0;pointer-events:none">
+<script>for (const f of ["app.js", "telas.js"]) document.write('<script src="' + f + "?v=" + window.VER_ARQ + '"><\/script>');</script>
+</body>
+</html>

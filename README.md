@@ -6,6 +6,12 @@ Site estático (HTML, CSS e JavaScript, sem framework). O site anda de lado, uma
 
 Todas as telas e fotos são dos sistemas reais, com **dados de exemplo**: nenhum cliente, venda ou aluno de verdade.
 
+## Demonstrações (dados fictícios)
+- `demos/lm/`: a tela real do LM Devolution & Control com um simulador no navegador (`demo.js`). Dá para gravar um pedido de exemplo.
+- `demos/site/`: a interface real do site de gestão com vendas, devoluções e vídeos fictícios (`dados.json`).
+- Under Pressure: https://lucascanto-s.github.io/under-pressure-vitrine/
+- EduIA Analytics: https://eduia-analytics.streamlit.app/
+
 ## Rodar localmente
 Abra `index.html` no navegador ou rode `python -m http.server` na pasta.
 

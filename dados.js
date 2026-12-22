@@ -20,7 +20,11 @@ window.PORTFOLIO = {
       ],
       numeros: [['128', 'versões publicadas'], ['2', 'PCs na operação'], ['≈ 17 mil', 'linhas de código']],
       stack: ['Python', 'pywebview', 'OpenCV', 'ffmpeg', 'API do Telegram', 'Google Sheets API', 'PyInstaller'],
-      visual: 'img-lm', codigo: 'Código privado (sistema da empresa).'
+      visual: 'img-lm', codigo: 'Código privado (sistema da empresa). A demonstração usa a tela real com dados fictícios.',
+      links: [['Testar a demonstração', 'demos/lm/']],
+      fotos: [['lm_ini', 'Visão geral: horários de corte, envios do dia e últimos vídeos'], ['lm_env', 'Envio: fila de pedidos de hoje e a câmera pronta'],
+        ['lm_grav', 'Gravando: o pedido é achado pelo código de barras'], ['lm_salvo', 'Vídeo salvo: comemoração com o nome de quem gravou'],
+        ['lm_dev', 'Devoluções do Mercado Livre com prazo e situação']]
     },
     {
       id: 'site', nome: 'Site de gestão Nava', tipo: 'Aplicação web · em produção',
@@ -34,7 +38,11 @@ window.PORTFOLIO = {
       ],
       numeros: [['210', 'testes automáticos'], ['5', 'telas'], ['1 clique', 'do pedido ao recibo']],
       stack: ['Python', 'Streamlit', 'JavaScript', 'API REST (BaseLinker)', 'OAuth Google', 'Pillow', 'pytest'],
-      visual: 'img-site', codigo: 'Código privado (sistema da empresa).'
+      visual: 'img-site', codigo: 'Código privado (sistema da empresa). A demonstração usa a interface real com dados fictícios.',
+      links: [['Testar a demonstração', 'demos/site/']],
+      fotos: [['site_painel', 'Painel: faturamento por dia útil, projeção, custo e devoluções'], ['site', 'Vendas do mês com bruto, líquido e comissão'],
+        ['site_dev', 'Devoluções: tudo de cada devolução num lugar só'], ['site_videos', 'Vídeos gravados no app LM, por pedido'],
+        ['recibo', 'Recibo 10x15 da venda de balcão (dados de exemplo)']]
     },
     {
       id: 'lmr', nome: 'AutoVitrine Edit', tipo: 'Automação de imagens · em uso',
@@ -48,7 +56,9 @@ window.PORTFOLIO = {
       ],
       numeros: [['213', 'testes automáticos'], ['4', 'imagens geradas por SKU'], ['5 a 10', 'SKUs por fila']],
       stack: ['Python', 'Streamlit', 'rembg', 'OpenCV', 'Pillow', 'SQLite', 'API REST'],
-      visual: 'img-auto', codigo: 'Código privado.'
+      visual: 'img-auto', codigo: 'Código privado.',
+      fotos: [['auto_antes', 'Antes: a foto original da peça'], ['auto1', 'Depois: capa com o carro compatível'], ['auto2', 'Depois: ângulo 2, centralizado'],
+        ['auto3', 'Depois: ângulo 3'], ['auto4', 'Depois: ângulo 4']]
     },
     {
       id: 'up', nome: 'Under Pressure', tipo: 'App de treino (PWA) · projeto pessoal',
@@ -63,7 +73,9 @@ window.PORTFOLIO = {
       numeros: [['708', 'exercícios'], ['0', 'dependências no app'], ['Offline', 'funciona sem internet']],
       stack: ['JavaScript (ES Modules)', 'HTML e CSS', 'PWA', 'Node.js', 'SQLite', 'node --test'],
       visual: 'img-up', codigo: 'Demonstração pública com dados inventados.',
-      links: [['Abrir a demonstração', 'https://lucascanto-s.github.io/under-pressure-vitrine/'], ['Ver o código', 'https://github.com/Lucascanto-s/under-pressure-vitrine']]
+      fotos: [['up', 'Painel da equipe: quem chegou, alunos ativos e recebimentos'], ['up_fin', 'Mensalidades: atrasados, vencendo e pagamento'],
+        ['up_entrada', 'Entrada: QR que muda a cada 30 s e quem está entrando'], ['up_treino', 'App do aluno no celular: treino de hoje']],
+      links: [['Testar a demonstração', 'https://lucascanto-s.github.io/under-pressure-vitrine/'], ['Ver o código', 'https://github.com/Lucascanto-s/under-pressure-vitrine']]
     },
     {
       id: 'tcc', nome: 'EduIA Analytics', tipo: 'TCC · painel de dados público',
@@ -77,7 +89,8 @@ window.PORTFOLIO = {
       numeros: [['236', 'estudantes'], ['8', 'escolas estaduais'], ['97%', 'usam IA para estudar']],
       stack: ['Python', 'pandas', 'Streamlit', 'visualização de dados'],
       visual: 'img-tcc', codigo: 'Código aberto.',
-      links: [['Abrir o painel', 'https://eduia-analytics.streamlit.app/'], ['Ver o código', 'https://github.com/Lucascanto-s/TCC-']]
+      fotos: [['eduia', 'Visão geral do painel publicado']],
+      links: [['Testar o painel ao vivo', 'https://eduia-analytics.streamlit.app/'], ['Ver o código', 'https://github.com/Lucascanto-s/TCC-']]
     }
   ],
 
