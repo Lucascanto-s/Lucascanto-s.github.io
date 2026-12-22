@@ -1,0 +1,92 @@
+// Conteúdo do portfólio. Para mudar um texto, mude aqui (o app.js só desenha).
+window.PORTFOLIO = {
+  linha: [
+    { quando: 'Expedição', problema: 'Devolução sem prova: o comprador dizia que a peça não veio ou veio errada.', solucao: 'App que grava o vídeo de cada pedido ao ler o código de barras.' },
+    { quando: 'Anúncios', problema: 'Montar as fotos de cada anúncio levava muito tempo, uma a uma.', solucao: 'Ferramenta que gera as fotos pelo SKU, tira o fundo e publica.' },
+    { quando: 'Gestão', problema: 'Os chefes dependiam de planilhas para ver vendas, devoluções e vídeos.', solucao: 'Site interno com login, permissões e painel.' },
+    { quando: 'Balcão', problema: 'Venda no balcão não baixava estoque nem gerava recibo.', solucao: 'Pedido no ERP, estoque e recibo 10x15 em um clique.' }
+  ],
+
+  casos: [
+    {
+      id: 'lm', nome: 'LM Devolution & Control', tipo: 'App de desktop · em uso diário',
+      resumo: 'Grava o vídeo de cada pedido ao ler o código de barras. Prova contra devolução indevida.',
+      problema: 'Na expedição de uma loja que vende no Mercado Livre, não havia prova de como cada peça saía ou voltava. Reclamações de envio errado viravam prejuízo.',
+      solucao: [
+        'Lê o código de barras do pedido e grava o vídeo da embalagem automaticamente.',
+        'Reduz os vídeos com ffmpeg e manda para um canal do Telegram, que serve de arquivo.',
+        'Imprime etiquetas em impressoras de rede e confere devoluções.',
+        'Atualiza sozinho em todos os PCs a partir de releases no GitHub.'
+      ],
+      numeros: [['128', 'versões publicadas'], ['2', 'PCs na operação'], ['≈ 17 mil', 'linhas de código']],
+      stack: ['Python', 'pywebview', 'OpenCV', 'ffmpeg', 'API do Telegram', 'Google Sheets API', 'PyInstaller'],
+      visual: 'img-lm', codigo: 'Código privado (sistema da empresa).'
+    },
+    {
+      id: 'site', nome: 'Site de gestão Nava', tipo: 'Aplicação web · em produção',
+      resumo: 'Painel de vendas e metas, vídeos dos pedidos e venda de balcão com recibo.',
+      problema: 'Vendas, metas, devoluções e vídeos ficavam espalhados em planilhas, e os chefes não tinham uma visão rápida do mês.',
+      solucao: [
+        'Login com Google e permissões por função (chefe, vendedor, equipe).',
+        'Painel de vendas e metas, devoluções e vídeos dos pedidos.',
+        'Componente de interface próprio em JavaScript sobre o Streamlit.',
+        'Venda de balcão: cria o pedido no ERP (BaseLinker), baixa o estoque e gera o recibo 10x15 com garantia.'
+      ],
+      numeros: [['210', 'testes automáticos'], ['5', 'telas'], ['1 clique', 'do pedido ao recibo']],
+      stack: ['Python', 'Streamlit', 'JavaScript', 'API REST (BaseLinker)', 'OAuth Google', 'Pillow', 'pytest'],
+      visual: 'img-site', codigo: 'Código privado (sistema da empresa).'
+    },
+    {
+      id: 'lmr', nome: 'AutoVitrine Edit', tipo: 'Automação de imagens · em uso',
+      resumo: 'Gera as fotos do anúncio de cada peça, com os carros compatíveis na capa.',
+      problema: 'Cada anúncio de autopeça precisa de fotos padronizadas e da lista de carros compatíveis. Fazer isso à mão para centenas de SKUs não escala.',
+      solucao: [
+        'Recebe uma fila de SKUs e busca a peça no ERP.',
+        'Remove o fundo e centraliza a peça (rembg, OpenCV).',
+        'Monta a capa com os carros compatíveis, cruzando um catálogo de veículos.',
+        'Salva backup antes de publicar e permite desfazer.'
+      ],
+      numeros: [['213', 'testes automáticos'], ['4', 'imagens geradas por SKU'], ['5 a 10', 'SKUs por fila']],
+      stack: ['Python', 'Streamlit', 'rembg', 'OpenCV', 'Pillow', 'SQLite', 'API REST'],
+      visual: 'img-auto', codigo: 'Código privado.'
+    },
+    {
+      id: 'up', nome: 'Under Pressure', tipo: 'App de treino (PWA) · projeto pessoal',
+      resumo: 'Treino do dia, carga sugerida e evolução, funcionando sem internet.',
+      problema: 'Uma academia precisava de um "personal visual": treino do dia, carga sugerida e evolução do aluno, funcionando até sem internet.',
+      solucao: [
+        'Treino ativo com descanso automático, recordes e carga sugerida.',
+        'Motor de progressão (dupla progressão, linear e deload) em funções puras testadas.',
+        'Biblioteca de exercícios com mapa muscular e plano semanal automático.',
+        'Servidor com login e banco SQLite com migrações.'
+      ],
+      numeros: [['708', 'exercícios'], ['0', 'dependências no app'], ['Offline', 'funciona sem internet']],
+      stack: ['JavaScript (ES Modules)', 'HTML e CSS', 'PWA', 'Node.js', 'SQLite', 'node --test'],
+      visual: 'img-up', codigo: 'Demonstração pública com dados inventados.',
+      links: [['Abrir a demonstração', 'https://lucascanto-s.github.io/under-pressure-vitrine/'], ['Ver o código', 'https://github.com/Lucascanto-s/under-pressure-vitrine']]
+    },
+    {
+      id: 'tcc', nome: 'EduIA Analytics', tipo: 'TCC · painel de dados público',
+      resumo: 'Painel público sobre o uso de IA por estudantes de escolas estaduais.',
+      problema: 'Como o uso de Inteligência Artificial afeta o desempenho escolar? A pesquisa ouviu estudantes de escolas estaduais de Curitiba.',
+      solucao: [
+        'Tratamento e categorização das respostas do questionário.',
+        'Painel com indicadores, filtros por instituição e etapa e cruzamentos.',
+        'Publicado no Streamlit Cloud para qualquer pessoa explorar.'
+      ],
+      numeros: [['236', 'estudantes'], ['8', 'escolas estaduais'], ['97%', 'usam IA para estudar']],
+      stack: ['Python', 'pandas', 'Streamlit', 'visualização de dados'],
+      visual: 'img-tcc', codigo: 'Código aberto.',
+      links: [['Abrir o painel', 'https://eduia-analytics.streamlit.app/'], ['Ver o código', 'https://github.com/Lucascanto-s/TCC-']]
+    }
+  ],
+
+  grupos: [
+    ['Linguagens', ['Python', 'JavaScript', 'SQL', 'HTML e CSS']],
+    ['Web e interfaces', ['Streamlit', 'componentes próprios em JS', 'pywebview', 'PWA']],
+    ['Integrações', ['APIs REST', 'BaseLinker', 'Google Sheets', 'Telegram', 'OAuth Google']],
+    ['Dados e imagem', ['pandas', 'OpenCV', 'ffmpeg', 'Pillow', 'rembg']],
+    ['Qualidade e entrega', ['pytest', 'node --test', 'Git e GitHub', 'releases automáticos', 'PyInstaller']],
+    ['Bancos', ['SQLite', 'migrações', 'Google Sheets como base']]
+  ]
+};

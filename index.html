@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Canto · Portfólio</title>
+<meta name="claude:search" content="Portfólio de desenvolvedor: estudante de Engenharia de Software em Curitiba que criou sistemas internos para uma loja de autopeças e um painel de dados no TCC. Mostra estudos de caso com problema, solução, tecnologias e números, mock-ups das telas, formação e contato. Visual esportivo em preto, branco e amarelo, com telas e fotos reais dos sistemas.">
+<meta name="description" content="Lucas Canto: desenvolvedor Python, automação, integrações e dados. Estudante de Engenharia de Software em Curitiba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="#inicio">Lucas Canto</a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#inicio">Início</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#historia">História</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main class="trilho" id="trilho">
+<section class="painel hero band" id="inicio" aria-label="Início">
+  <div class="in hero-grid">
+    <div class="hero-txt">
+      <p class="tag">Engenharia de Software · conclusão prevista jul/2027 · Curitiba</p>
+      <h1>Eu vejo o gargalo da operação e construo a ferramenta que falta.</h1>
+      <p class="lead">Desenvolvedor Python com foco em automação, integrações e dados. Trabalhando na operação de uma loja de autopeças que vende no Mercado Livre, criei os sistemas que hoje rodam todo dia: expedição com vídeo, site de gestão e automação de anúncios.</p>
+      <div class="acoes">
+        <a class="btn pri" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://github.com/Lucascanto-s">GitHub</a>
+        <a class="btn" href="https://share.google/yxrSDaR8awsDg7Kk5">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="hero-arte" aria-hidden="true">
+      <!-- tela real do app de expedição -->
+      <figure class="w-lm shot"><img src="assets/lm_ini.webp" alt="" width="1440" height="900"></figure>
+      <!-- recibo de balcão -->
+      <figure class="w-rec"><img src="assets/recibo.webp" alt="" width="560" height="840"></figure>
+      <!-- cartão de números -->
+      <div class="w-num">
+        <div><b>128</b><span>versões do app publicadas</span></div>
+        <div><b>210</b><span>testes automáticos no site</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="in nota-mock">Telas reais dos sistemas, com dados de exemplo.</p>
+</section>
+
+<section class="painel band" id="projetos" aria-label="Projetos">
+  <div class="in">
+    <div class="cab">
+      <h2>Projetos</h2>
+      <p class="dica">Clique num projeto para ver problema, solução e tecnologias.</p>
+    </div>
+    <div class="bento" id="casos"></div>
+  </div>
+</section>
+
+<section class="painel band faixa" id="historia" aria-label="História">
+  <div class="in">
+    <h2>Da operação ao código: cada sistema nasceu de um problema real</h2>
+    <ol class="linha" id="linha"></ol>
+  </div>
+</section>
+
+<section class="painel band cinza" id="sobre" aria-label="Sobre">
+  <div class="in bento sobre">
+    <div class="bloco b-stack">
+      <h2>Tecnologias que uso</h2>
+      <p class="ia">Uso IA (Claude) como assistente de código. Os requisitos, as decisões, os testes, a implantação e a manutenção são meus.</p>
+      <div class="grupos" id="grupos"></div>
+    </div>
+    <div class="bloco b-form">
+      <p class="tipo">Formação</p>
+      <h3>Engenharia de Software</h3>
+      <p>Conclusão prevista para julho de 2027 · Curitiba</p>
+      <p>TCC defendido e aprovado: <b>EduIA Analytics</b>, painel sobre o impacto da Inteligência Artificial no desempenho escolar.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="painel band rodape" id="contato" aria-label="Contato">
+  <div class="in rod-grid">
+    <div>
+      <h2>Procuro vaga de desenvolvedor júnior</h2>
+      <p class="lead">Python, automação, integrações ou dados. Curitiba ou remoto.</p>
+    </div>
+    <div class="contatos">
+      <a class="btn pri claro" href="https://share.google/yxrSDaR8awsDg7Kk5">LinkedIn</a>
+      <a class="btn claro" href="https://github.com/Lucascanto-s">GitHub · Lucascanto-s</a>
+      <a class="btn claro" href="https://eduia-analytics.streamlit.app/">EduIA Analytics ao vivo</a>
+    </div>
+  </div>
+  <p class="in fim">Lucas Canto · 2026</p>
+</section>
+</main>
+
+<nav class="passos" aria-label="Navegar entre as telas">
+  <button class="seta" id="ant" aria-label="Tela anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="pontos" id="pontos"></div>
+  <button class="seta" id="prox" aria-label="Próxima tela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</nav>
+
+<dialog id="ficha" aria-labelledby="ficha-nome">
+  <button class="fechar" id="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="ficha-corpo"></div>
+</dialog>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
