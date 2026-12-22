@@ -9,6 +9,7 @@ Todas as telas e fotos são dos sistemas reais, com **dados de exemplo**: nenhum
 ## Demonstrações (dados fictícios)
 - `demos/lm/`: a tela real do LM Devolution & Control com um simulador no navegador (`demo.js`). Dá para gravar um pedido de exemplo.
 - `demos/site/`: a interface real do site de gestão com vendas, devoluções e vídeos fictícios (`dados.json`).
+- `demos/autovitrine/`: o fluxo do AutoVitrine Edit (Edit, Anúncio, Compatibilidade, Estatísticas) com fotos reais geradas pelo programa e textos de exemplo.
 - Under Pressure: https://lucascanto-s.github.io/under-pressure-vitrine/
 - EduIA Analytics: https://eduia-analytics.streamlit.app/
 

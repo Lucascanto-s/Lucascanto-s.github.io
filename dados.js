@@ -13,10 +13,13 @@ window.PORTFOLIO = {
       resumo: 'Grava o vídeo de cada pedido ao ler o código de barras. Prova contra devolução indevida.',
       problema: 'Na expedição de uma loja que vende no Mercado Livre, não havia prova de como cada peça saía ou voltava. Reclamações de envio errado viravam prejuízo.',
       solucao: [
-        'Lê o código de barras do pedido e grava o vídeo da embalagem automaticamente.',
+        'Lê o código de barras do pedido e grava o vídeo da embalagem automaticamente (envio e devolução).',
+        'Visão geral do dia: horários de corte do ML e da Shopee, ritmo e o que falta gravar.',
+        'Busca os pedidos na BaseLinker e confere no Mercado Livre o que já foi enviado.',
         'Reduz os vídeos com ffmpeg e manda para um canal do Telegram, que serve de arquivo.',
-        'Imprime etiquetas em impressoras de rede e confere devoluções.',
-        'Atualiza sozinho em todos os PCs a partir de releases no GitHub.'
+        'Fotos para o ML: monta imagens com prints do vídeo para abrir reclamação.',
+        'Caixas e estoque: etiquetas de SKU em impressoras de rede e peças sem localização.',
+        'Usuários com papéis e atualização sozinha em todos os PCs a partir de releases no GitHub.'
       ],
       numeros: [['128', 'versões publicadas'], ['2', 'PCs na operação'], ['≈ 17 mil', 'linhas de código']],
       stack: ['Python', 'pywebview', 'OpenCV', 'ffmpeg', 'API do Telegram', 'Google Sheets API', 'PyInstaller'],
@@ -32,9 +35,12 @@ window.PORTFOLIO = {
       problema: 'Vendas, metas, devoluções e vídeos ficavam espalhados em planilhas, e os chefes não tinham uma visão rápida do mês.',
       solucao: [
         'Login com Google e permissões por função (chefe, vendedor, equipe).',
-        'Painel de vendas e metas, devoluções e vídeos dos pedidos.',
-        'Componente de interface próprio em JavaScript sobre o Streamlit.',
-        'Venda de balcão: cria o pedido no ERP (BaseLinker), baixa o estoque e gera o recibo 10x15 com garantia.'
+        'Painel do mês: faturamento por dia útil, projeção, meta, custo e comparação com o mês anterior.',
+        'Vendas por plataforma (Mercado Livre, Site, Amazon, Shopee, Balcão) com bruto, líquido e comissão.',
+        'Devoluções e cancelamentos com prazo do ML, prejuízo e o vídeo do pedido ao lado.',
+        'Vídeos do app LM por pedido, com o link do Telegram.',
+        'Venda de balcão: cria o pedido no ERP (BaseLinker), baixa o estoque e gera o recibo 10x15 com garantia.',
+        'Componente de interface próprio em JavaScript sobre o Streamlit.'
       ],
       numeros: [['210', 'testes automáticos'], ['5', 'telas'], ['1 clique', 'do pedido ao recibo']],
       stack: ['Python', 'Streamlit', 'JavaScript', 'API REST (BaseLinker)', 'OAuth Google', 'Pillow', 'pytest'],
@@ -49,14 +55,17 @@ window.PORTFOLIO = {
       resumo: 'Gera as fotos do anúncio de cada peça, com os carros compatíveis na capa.',
       problema: 'Cada anúncio de autopeça precisa de fotos padronizadas e da lista de carros compatíveis. Fazer isso à mão para centenas de SKUs não escala.',
       solucao: [
-        'Recebe uma fila de SKUs e busca a peça no ERP.',
-        'Remove o fundo e centraliza a peça (rembg, OpenCV).',
-        'Monta a capa com os carros compatíveis, cruzando um catálogo de veículos.',
-        'Salva backup antes de publicar e permite desfazer.'
+        'Edit: recebe uma fila de SKUs, remove o fundo (rembg, OpenCV) e monta a capa com o carro e 3 ângulos.',
+        'Catálogo de carros conferido por IA, que aprende com as escolhas do operador e guarda combinações.',
+        'Criar anúncio: a IA (Gemini, Groq de reserva) escreve o texto e o código confere título, anos e regras.',
+        'NCM pela tabela oficial do Siscomex e preço de peça usada no Mercado Livre.',
+        'Robô de compatibilidade: propõe veículos e posição a partir do anúncio e espera aprovação.',
+        'Backup antes de publicar, desfazer, usuários com permissões e estatísticas.'
       ],
       numeros: [['213', 'testes automáticos'], ['4', 'imagens geradas por SKU'], ['5 a 10', 'SKUs por fila']],
       stack: ['Python', 'Streamlit', 'rembg', 'OpenCV', 'Pillow', 'SQLite', 'API REST'],
-      visual: 'img-auto', codigo: 'Código privado.',
+      visual: 'img-auto', codigo: 'Código privado. A demonstração usa fotos reais geradas pelo programa e textos de exemplo.',
+      links: [['Testar a demonstração', 'demos/autovitrine/']],
       fotos: [['auto_antes', 'Antes: a foto original da peça'], ['auto1', 'Depois: capa com o carro compatível'], ['auto2', 'Depois: ângulo 2, centralizado'],
         ['auto3', 'Depois: ângulo 3'], ['auto4', 'Depois: ângulo 4']]
     },
