@@ -93,14 +93,15 @@
           <h3 id="ficha-nome">${esc(c.nome)}</h3>
           <h4>Problema</h4><p>${esc(c.problema)}</p>
           <h4>O que construí</h4><ul>${c.solucao.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-          ${c.extra ? `<h4>${esc(c.extra.titulo)}</h4><ol class="passo-a-passo">${c.extra.itens.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
-          <div class="nums">${c.numeros.map(n => `<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
-          <div class="chips">${c.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
-          <p class="cod">${esc(c.codigo)}</p>
-          ${c.dorme ? `<div class="dorme"><b>O painel pode estar dormindo</b><ol><li>Clique em "Testar o painel ao vivo".</li><li>Se aparecer "This app has gone to sleep", clique em <i>Yes, get this app back up!</i></li><li>Espere de 30 segundos a 1 minuto: ele acorda sozinho.</li></ol><p style="margin:6px 0 0">O Streamlit Cloud gratuito desliga o app depois de um tempo sem visitas.</p></div>` : ''}
-          ${c.links ? `<div class="acoes">${c.links.map((l, k) => `<a class="btn ${l[0].startsWith('Testar') ? 'pri' : ''}" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>` : ''}
+          ${c.extra ? `<details class="abre"><summary>${esc(c.extra.titulo)}</summary><ol class="passo-a-passo">${c.extra.itens.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : ''}
         </div>
-        <div class="caso-vis">${c.fotos ? galeria(c) : `<div>${visuais[c.visual] || ''}</div><p class="leg">${legenda[c.visual] || ''}</p>`}</div>
+        <div class="caso-vis">${c.fotos ? galeria(c) : `<div>${visuais[c.visual] || ''}</div><p class="leg">${legenda[c.visual] || ''}</p>`}
+            <div class="nums">${c.numeros.map(n => `<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
+            <div class="chips">${c.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
+            <p class="cod">${esc(c.codigo)}</p>
+            ${c.dorme ? `<div class="dorme"><b>O painel pode estar dormindo</b><ol><li>Clique em "Testar o painel ao vivo".</li><li>Se aparecer "This app has gone to sleep", clique em <i>Yes, get this app back up!</i></li><li>Espere de 30 segundos a 1 minuto: ele acorda sozinho.</li></ol><p style="margin:6px 0 0">O Streamlit Cloud gratuito desliga o app depois de um tempo sem visitas.</p></div>` : ''}
+            ${c.links ? `<div class="acoes">${c.links.map((l, k) => `<a class="btn ${l[0].startsWith('Testar') ? 'pri' : ''}" href="${esc(l[1])}">${esc(l[0])}</a>`).join('')}</div>` : ''}
+        </div>
       </article>`;
     fotosAtuais = c.fotos || [];
     ficha.showModal();

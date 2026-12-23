@@ -183,7 +183,10 @@ dialog#ficha::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4p
 .b-stack h2 { margin-bottom: 14px }
 
 /* estudos de caso */
-.caso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 48px); align-items: center }
+.caso { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 48px); align-items: start }
+@media (min-width: 901px) { .caso-vis { padding-top: 24px } }
+@media (min-width: 901px) and (min-height: 800px) { .caso-vis { position: sticky; top: 0 } }
+.caso-vis .nums { margin-top: 18px }
 .tipo { font-weight: 600; font-size: 14px; color: var(--mut); margin-bottom: 8px }
 .caso ul { margin: 0; padding-left: 20px }
 .caso li { margin-bottom: 5px }
@@ -315,3 +318,11 @@ dialog#zoom::backdrop { background: rgba(0,0,0,.9) }
 
 .passo-a-passo { padding-left: 22px; display: grid; gap: 6px }
 .passo-a-passo li::marker { font-weight: 700; color: var(--azul-claro) }
+
+.abre { margin-top: 16px; border: 1px solid var(--line); background: var(--zona) }
+.abre summary { cursor: pointer; padding: 12px 14px; font: 700 15px "Saira", sans-serif; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px }
+.abre summary::-webkit-details-marker { display: none }
+.abre summary::after { content: "+"; font-size: 22px; color: var(--azul-claro); line-height: 1 }
+.abre[open] summary::after { content: "−" }
+.abre summary:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px }
+.abre .passo-a-passo { margin: 0; padding: 0 14px 14px 36px }
