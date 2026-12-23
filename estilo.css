@@ -248,7 +248,7 @@ dialog#ficha::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4p
 .contatos { display: grid; gap: 10px }
 .btn.claro { border-color: #333; color: #f4f4f2 }
 .btn.claro.pri { background: var(--azul); border-color: var(--azul); color: var(--preto) }
-.fim { font-size: 13px; color: #7d87a6; margin-top: 40px }
+.fim { font-size: 13px; color: #8a8a8a; margin-top: 40px }
 .rodape h2 { font-size: clamp(32px, 4.4vw, 56px) }
 .rodape h2::after { content: ""; display: block; width: 120px; height: 6px; background: var(--azul); margin-top: 18px }
 
@@ -329,3 +329,11 @@ dialog#zoom::backdrop { background: rgba(0,0,0,.9) }
 
 .caso-vis > .acoes { margin-top: 14px }
 .caso-vis > .dorme { margin-top: 12px }
+
+/* telas grandes: menos espaço preto nas laterais */
+@media (min-width: 1600px) {
+  .in { max-width: 1400px }
+}
+@media (min-width: 1900px) {
+  .in { max-width: 1520px }
+}
