@@ -326,3 +326,6 @@ dialog#zoom::backdrop { background: rgba(0,0,0,.9) }
 .abre[open] summary::after { content: "−" }
 .abre summary:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px }
 .abre .passo-a-passo { margin: 0; padding: 0 14px 14px 36px }
+
+.caso-vis > .acoes { margin-top: 14px }
+.caso-vis > .dorme { margin-top: 12px }
